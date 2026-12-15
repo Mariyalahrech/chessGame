@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/ressources">
+        <file>ressources/Pion_blanc.png</file>
+        <file>ressources/Cavalier_blanc.png</file>
+        <file>ressources/Tour_blanc.png</file>
+        <file>ressources/Dame_blanc.png</file>
+        <file>ressources/Pion_noir.png</file>
+        <file>ressources/Cavalier_noir.png</file>
+        <file>ressources/Dame_noir.png</file>
+        <file>ressources/Fou_blanc.png</file>
+        <file>ressources/Fou_noir.png</file>
+        <file>ressources/Roi_blanc.png</file>
+        <file>ressources/Roi_noir.png</file>
+        <file>ressources/Tour_noir.png</file>
+    </qresource>
+</RCC>

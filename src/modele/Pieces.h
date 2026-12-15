@@ -1,133 +1,87 @@
 // Fichier       : Pieces.h
-// Description   : Contient la classe abstraite Piece et ses dérivés : Roi, Tour et Fou.
-//                 Chaque pièce implémente sa propre logique de déplacement. Le Roi est
+// Description   : Contient la classe abstraite Piece et ses dérivés : Roi, Dame, Tour,
+//                 Fou, Cavalier et Pion. Chaque pièce implémente sa propre logique de déplacement. Le Roi est
 //                 limité à deux instances via une variable de classe et une exception.
 // Auteurs       : Yasmine Ghellache et Mariya Lahrech
 // Matricules    : 2285357 et 2356953
 // Date          : 14 Avril 2025
 
-
 #pragma once
-
 #include <string>
 #include <utility>
-#include <cstdlib>
 #include "Exceptions.h"
 
 namespace modele {
-class Piece {
 
-public:
-    virtual ~Piece() = default;
+    enum class Couleur { Blanc, Noir };
 
-    virtual bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const = 0;
+    class Piece {
+    public:
+        explicit Piece(Couleur couleur);
+        virtual ~Piece() = default;
 
-    virtual std::string nom() const = 0;
+        virtual bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const = 0;
+        virtual std::string nom() const = 0;
 
-protected:
-    bool estDansLesBornes(int x, int y) const {
-        return x >= 0 && x <= 7 && y >= 0 && y <= 7;
-    }
+        Couleur getCouleur() const;
 
-    bool positionValide(std::pair<int, int> depart, std::pair<int, int> arrive) const {
-        return estDansLesBornes(depart.first, depart.second) &&
-            estDansLesBornes(arrive.first, arrive.second) &&
-            depart != arrive;
-    }
-};
+    protected:
+        Couleur couleur_;
 
+        bool estDansLesBornes(int x, int y) const;
+        bool positionValide(std::pair<int, int> depart, std::pair<int, int> arrive) const;
+    };
 
+    class Roi : public Piece {
+    public:
+        Roi(Couleur couleur);
+        ~Roi() override;
 
+        bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override;
+        std::string nom() const override;
 
-class Roi : public Piece {
-public :
+    private:
+        static int compteur_;
+    };
 
-    Roi() {
-        if (++compteur_ > 2) {
-            --compteur_;
-            throw TropDeRoisException();
-        }
-    }
+    class Tour : public Piece {
+    public:
+        Tour(Couleur couleur);
 
-    ~Roi() override {
-        --compteur_;
-    }
+        bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override;
+        std::string nom() const override;
+    };
 
-    bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override {
+    class Fou : public Piece {
+    public:
+        Fou(Couleur couleur);
 
-        if (!positionValide(positionDepart, positionArrive)) {
-            return false;
-        }
+        bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override;
+        std::string nom() const override;
+    };
 
-        int dx = positionArrive.first - positionDepart.first;
-        int dy = positionArrive.second - positionDepart.second;
+    class Cavalier : public Piece {
+    public:
+        Cavalier(Couleur couleur);
 
-        return (std::abs(dx) <= 1 && std::abs(dy) <= 1);
+        bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override;
+        std::string nom() const override;
+    };
 
-    }
+    class Dame : public Piece {
+    public:
+        Dame(Couleur couleur);
 
-    std::string nom() const override {
-        return "Roi";
-    }
+        bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override;
+        std::string nom() const override;
+    };
 
-private :
-    static inline int compteur_ = 0;
+    class Pion : public Piece {
+    public:
+        Pion(Couleur couleur);
 
-};
+        bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override;
+        std::string nom() const override;
+    };
 
-
-
-
-class Tour : public Piece {
-public :
-
-    bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override {
-
-        if (!positionValide(positionDepart, positionArrive)) {
-            return false;
-        }
-
-        int dx = positionArrive.first - positionDepart.first;
-        int dy = positionArrive.second - positionDepart.second;
-
-
-        return ((dx != 0 && dy == 0) || (dy != 0 && dx == 0));
-
-    }
-
-    std::string nom() const override {
-        return "Tour";
-    }
-};
-
-
-
-
-class Fou : public Piece {
-public :
-
-    bool mouvementValide(std::pair<int, int> positionDepart, std::pair<int, int> positionArrive) const override {
-
-        if (!positionValide(positionDepart, positionArrive)) {
-            return false;
-        }
-
-        int dx = positionArrive.first - positionDepart.first;
-        int dy = positionArrive.second - positionDepart.second;
-
-
-        return (std::abs(dx) == std::abs(dy));
-
-    }
-
-
-
-    std::string nom() const override {
-        return "Fou";
-    }
-
-
-
-};
-
-} 
+}

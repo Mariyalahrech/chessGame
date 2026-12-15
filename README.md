@@ -5,27 +5,34 @@
 Projet du cours INF1015 (Programmation orientée objet avancée) à Polytechnique Montréal,
 réalisé par Yasmine Ghellache et Mariya Lahrech (avril 2025).
 
-Le code suit une séparation **modèle / interface** : toute la logique du jeu est en C++ standard,
-sans dépendance à Qt, ce qui permet de la tester avec Google Test.
+Jeu d'échecs complet à deux joueurs avec interface graphique Qt. Le code suit une séparation
+**modèle / interface** : toute la logique du jeu est en C++ standard, sans dépendance à Qt,
+ce qui permet de la tester avec Google Test.
 
-## Ce que le projet contient
+![Capture du jeu : la dame noire est sélectionnée et ses coups possibles sont surlignés](docs/capture.png)
 
-- **Pièces** (`Roi`, `Tour`, `Fou`) qui héritent d'une classe abstraite `Piece` et valident
-  chacune leurs propres déplacements (polymorphisme).
-- **Limite de deux rois** : un compteur de classe lance `TropDeRoisException` si on tente
-  d'en créer un troisième.
-- **Échiquier** basé sur une `std::map` de positions vers des `std::shared_ptr<Piece>`.
-- **`DeplacementTemporaire`** : classe RAII qui déplace une pièce et la remet automatiquement
-  à sa place (avec la pièce éventuellement capturée) à la fin de sa portée.
-- **Interface Qt** qui affiche l'erreur dans une boîte de dialogue quand l'exception est lancée.
-- **Tests unitaires** Google Test, lancés automatiquement par GitHub Actions.
+## Fonctionnalités
+
+- **Les 6 pièces** (`Roi`, `Dame`, `Tour`, `Fou`, `Cavalier`, `Pion`) héritent d'une classe
+  abstraite `Piece` et valident chacune leurs propres déplacements (polymorphisme).
+- **Règles du jeu** : tour par tour, chemins bloqués, captures (le pion seulement en diagonale),
+  double avance du pion, **promotion** avec choix de la pièce.
+- **Échec, échec et mat et pat** : un coup qui laisserait son propre roi en échec est refusé.
+- **Coups possibles surlignés** quand on sélectionne une pièce, et au survol de la souris.
+- **`DeplacementTemporaire`** : classe RAII qui simule un coup puis remet automatiquement
+  l'échiquier dans son état d'origine (avec la pièce capturée) à la fin de sa portée.
+  C'est elle qui permet de vérifier si un coup met son roi en échec.
+- **Limite de deux rois** : un compteur de classe lance `TropDeRoisException` au-delà.
+- **21 tests unitaires** Google Test, lancés automatiquement par GitHub Actions.
+
+Non gérés : le roque et la prise en passant.
 
 ## Structure
 
 ```
 src/
   modele/      logique du jeu (pièces, échiquier, exceptions, RAII)
-  interface/   fenêtre Qt et point d'entrée (main.cpp)
+  interface/   fenêtre Qt, cases cliquables, images des pièces, main.cpp
 tests/         tests unitaires Google Test
 CMakeLists.txt
 ```

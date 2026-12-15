@@ -24,6 +24,9 @@ namespace modele {
             std::pair<int, int> destination);
         ~DeplacementTemporaire();
 
+       
+
+
 
     private:
         Echiquier& echiquier_;

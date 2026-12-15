@@ -1,22 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ProjetJeuxEchecsClass</class>
- <widget class="QMainWindow" name="ProjetJeuxEchecsClass">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>600</width>
-    <height>400</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Jeu d'échecs</string>
-  </property>
-  <widget class="QWidget" name="centralWidget"/>
-  <widget class="QMenuBar" name="menuBar"/>
-  <widget class="QStatusBar" name="statusBar"/>
- </widget>
- <resources/>
- <connections/>
+	<class>ProjetJeuxEchecsClass</class>
+	<widget class="QMainWindow" name="ProjetJeuxEchecsClass">
+		<property name="geometry">
+			<rect>
+				<x>0</x>
+				<y>0</y>
+				<width>562</width>
+				<height>600</height>
+			</rect>
+		</property>
+		<property name="windowTitle">
+			<string>ProjetJeuxEchecs</string>
+		</property>
+		<widget class="QWidget" name="centralWidget">
+			<widget class="QStackedWidget" name="stackedWidget">
+				<property name="geometry">
+					<rect>
+						<x>0</x>
+						<y>0</y>
+						<width>560</width>
+						<height>560</height>
+					</rect>
+				</property>
+				<widget class="QWidget" name="pageMenu">
+					<layout class="QVBoxLayout" name="verticalLayout">
+						<item>
+							<spacer name="verticalSpacer">
+								<property name="orientation">
+									<enum>Qt::Vertical</enum>
+								</property>
+								<property name="sizeHint" stdset="0">
+									<size>
+										<width>20</width>
+										<height>200</height>
+									</size>
+								</property>
+							</spacer>
+						</item>
+						<item>
+							<widget class="QPushButton" name="boutonCommencer">
+								<property name="text">
+									<string>Commencer une partie</string>
+								</property>
+							</widget>
+						</item>
+						<item>
+							<spacer name="verticalSpacer_2">
+								<property name="orientation">
+									<enum>Qt::Vertical</enum>
+								</property>
+								<property name="sizeHint" stdset="0">
+									<size>
+										<width>20</width>
+										<height>200</height>
+									</size>
+								</property>
+							</spacer>
+						</item>
+					</layout>
+				</widget>
+				<widget class="QWidget" name="pageJeu">
+					<widget class="QWidget" name="echiquierWidget" native="true">
+						<property name="geometry">
+							<rect>
+								<x>0</x>
+								<y>0</y>
+								<width>480</width>
+								<height>480</height>
+							</rect>
+						</property>
+					</widget>
+				</widget>
+			</widget>
+		</widget>
+		<widget class="QMenuBar" name="menuBar">
+			<property name="geometry">
+				<rect>
+					<x>0</x>
+					<y>0</y>
+					<width>562</width>
+					<height>25</height>
+				</rect>
+			</property>
+		</widget>
+		<widget class="QToolBar" name="mainToolBar">
+			<attribute name="toolBarArea">
+				<enum>TopToolBarArea</enum>
+			</attribute>
+			<attribute name="toolBarBreak">
+				<bool>false</bool>
+			</attribute>
+		</widget>
+		<widget class="QStatusBar" name="statusBar"/>
+	</widget>
+	<layoutdefault spacing="6" margin="11"/>
+	<resources>
+		<include location="ProjetJeuxEchecs.qrc"/>
+	</resources>
+	<connections/>
 </ui>

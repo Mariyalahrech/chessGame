@@ -9,7 +9,10 @@ if(MSVC)
 endif()
 
 # --- Modèle : la logique du jeu, sans Qt -----------------------------------
-add_library(modele STATIC src/modele/DeplacementTemporaire.cpp)
+add_library(modele STATIC
+    src/modele/Pieces.cpp
+    src/modele/Echiquier.cpp
+    src/modele/DeplacementTemporaire.cpp)
 target_include_directories(modele PUBLIC src/modele)
 
 # --- Tests unitaires (Google Test : installé, sinon téléchargé) ----------
@@ -37,11 +40,14 @@ find_package(Qt6 QUIET COMPONENTS Widgets)
 if(Qt6_FOUND)
     set(CMAKE_AUTOMOC ON)
     set(CMAKE_AUTOUIC ON)
+    set(CMAKE_AUTORCC ON)
     add_executable(JeuEchecs
         src/interface/main.cpp
         src/interface/ProjetJeuxEchecs.cpp
         src/interface/ProjetJeuxEchecs.h
-        src/interface/ProjetJeuxEchecs.ui)
+        src/interface/ProjetJeuxEchecs.ui
+        src/interface/ProjetJeuxEchecs.qrc
+        src/interface/CaseCliquable.h)
     target_link_libraries(JeuEchecs PRIVATE modele Qt6::Widgets)
     set_target_properties(JeuEchecs PROPERTIES WIN32_EXECUTABLE ON)
 else()
