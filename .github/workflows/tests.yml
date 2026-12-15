@@ -1,0 +1,17 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Qt 6 et Google Test
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev libgtest-dev ninja-build
+      - name: Configurer
+        run: cmake -S . -B build -G Ninja
+      - name: Compiler
+        run: cmake --build build
+      - name: Lancer les tests
+        run: ctest --test-dir build --output-on-failure
